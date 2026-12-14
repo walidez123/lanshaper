@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LanShaper — LAN Bandwidth Control</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">LS</div>
+      <div>
+        <h1>LanShaper</h1>
+        <p id="adapterMeta" class="subtitle">Detecting network adapter...</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="driverBadge" class="badge badge-neutral">Driver: checking...</span>
+      <button id="autoStartBtn" class="btn btn-secondary" type="button">Start with Windows: OFF</button>
+      <button id="monitorBtn" class="btn btn-secondary" type="button">Monitor All: OFF</button>
+      <button id="scanBtn" class="btn btn-secondary" type="button">Scan Network</button>
+      <button id="restoreAllBtn" class="btn btn-danger" type="button">Restore All</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="alertBanner" class="alert hidden"></section>
+
+    <section class="profiles-bar">
+      <div class="profiles-left">
+        <span class="profiles-label">Saved Profiles</span>
+        <div id="profilesList" class="profiles-pills"></div>
+      </div>
+      <div class="profiles-right">
+        <input id="newProfileInput" class="profile-input" type="text" maxlength="32" placeholder="New profile name..." />
+        <button id="createProfileBtn" class="btn btn-sm btn-primary" type="button">+ New</button>
+        <button id="deleteProfileBtn" class="btn btn-sm btn-secondary hidden" type="button">Delete Active</button>
+      </div>
+    </section>
+    <p class="profiles-hint">Limits &amp; blocks auto-save per MAC address into the active profile and automatically apply when devices connect.</p>
+
+    <section class="kpis">
+      <article class="kpi-card">
+        <span class="kpi-label">Discovered Devices</span>
+        <strong id="kpiDevices" class="kpi-value">0</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Active Limits / Blocks</span>
+        <strong id="kpiActive" class="kpi-value">0</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Total Network Download</span>
+        <strong id="kpiDown" class="kpi-value">0 KB/s</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Total Network Upload</span>
+        <strong id="kpiUp" class="kpi-value">0 KB/s</strong>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Connected Devices</h2>
+        <span id="statusHint" class="muted">Live updates every 1s</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Device &amp; Type</th>
+              <th>IP / MAC</th>
+              <th>Live Download</th>
+              <th>Live Upload</th>
+              <th>Download Cap (KB/s)</th>
+              <th>Upload Cap (KB/s)</th>
+              <th>Controls</th>
+            </tr>
+          </thead>
+          <tbody id="devicesBody">
+            <tr><td colspan="7" class="empty-cell">Scanning LAN...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# Compiled binaries & runtime config
+*.exe
+*.dll
+*.sys
+lanshaper-config.json
+*.tmp
+*.log
+
+# OS / IDE artifacts
+.DS_Store
+Thumbs.db
